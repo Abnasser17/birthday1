@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #ffe6eb;
+}
+
+.container {
+    margin-top: 100px;
+}
+
+input {
+    display: block;
+    margin: 10px auto;
+    padding: 10px;
+    width: 200px;
+}
+
+button {
+    padding: 10px 20px;
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+h1 {
+    color: #ff4d6d;
+}
+
+.gallery img {
+    width: 250px;
+    margin: 10px;
+    border-radius: 10px;
+}
+
+#musicBtn {
+    margin-top: 20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- صفحة اللوجين -->
+<div id="loginPage" class="container">
+    <h1>happy birthday my one and only ❤️</h1>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">يلا بسرعه</button>
+</div>
+
+<!-- الصفحة التانية -->
+<div id="secondPage" style="display:none;">
+    <h1>❤️ Happy Birthday ❤️</h1>
+
+    <!-- الأغنية -->
+    <audio id="song">
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- زرار التحكم -->
+    <button onclick="toggleMusic()" id="musicBtn">🔊 Music ON</button>
+
+    <div class="gallery">
+        <div>
+            <img src="img1.jpg">
+            <p>دي اول صوره تجمعنا</p>
+        </div>
+
+        <div>
+            <img src="img2.jpg">
+            <p>دي اول مره نخرج لوحدنا خالص</p>
+        </div>
+
+        <div>
+            <img src="img3.jpg">
+            <p>دي اكتر صوره بحبها لينا سوا</p>
+        </div>
+    </div>
+
+    <p style="margin-top:30px; padding:20px;">
+        kol sna w nty tyba ya a7la w agml bnota f el dnya kolha w kol sna w a7na m3 b3d ya habibty <br>
+        w isa 3ed mladk elly gy nkon mkhtben w bnghz f btna isa ya rb <br>
+        kol sna w nty tyba ya roro ya hyaty kolha ❤️
+    </p>
+</div>
+
+<script>
+var isPlaying = false;
+
+function login() {
+    var user = document.getElementById("username").value;
+    var pass = document.getElementById("password").value;
+
+    if (user === "Roro" && pass === "2803") {
+        alert("بموت فيكي ❤️");
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("secondPage").style.display = "block";
+
+        var song = document.getElementById("song");
+        song.play();
+        isPlaying = true;
+    } else {
+        alert("بحبك بس حاولي تاني يلا ❤️");
+    }
+}
+
+function toggleMusic() {
+    var song = document.getElementById("song");
+    var btn = document.getElementById("musicBtn");
+
+    if (isPlaying) {
+        song.pause();
+        btn.innerText = "🔇 Music OFF";
+    } else {
+        song.play();
+        btn.innerText = "🔊 Music ON";
+    }
+
+    isPlaying = !isPlaying;
+}
+</script>
+
+</body>
+</html>
